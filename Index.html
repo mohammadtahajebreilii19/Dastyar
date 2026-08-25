@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دستیار انتخاب واحد | ترم ۴۰۵-۴۰۶</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#182235;font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#173b72,#2869b5);color:white;padding:22px 16px;box-shadow:0 5px 20px #102a4a22;position:sticky;top:0;z-index:10}
+.wrap{max-width:1350px;margin:auto}.brand{font-size:24px;font-weight:900}.sub{opacity:.85;margin-top:6px}
+main{padding:18px 0}.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.panel{background:#fff;border-radius:18px;padding:17px;box-shadow:0 5px 25px #173b7212;margin-bottom:18px}
+h2{margin:0 0 14px;font-size:18px}.controls{display:flex;gap:8px;flex-wrap:wrap}
+input,select{border:1px solid #d6dfeb;border-radius:11px;padding:11px 12px;background:#fff;font-family:inherit;outline:0}
+input{flex:1;min-width:220px}button{border:0;border-radius:10px;padding:9px 12px;font-family:inherit;font-weight:800;cursor:pointer}
+.primary{background:#2467b8;color:#fff}.success{background:#16845b;color:#fff}.danger{background:#dc3e4b;color:#fff}.soft{background:#edf2f8;color:#26384f}
+.stats{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}.stat{background:#f1f6fd;border-radius:12px;padding:9px 13px}.stat b{font-size:19px}
+.course{border:1px solid #e0e6ef;border-radius:14px;padding:13px;margin:9px 0}.course.sel{background:#f1fff7;border-color:#45a979}
+.name{font-weight:900;font-size:15px}.small{font-size:12px;color:#66758a;line-height:1.8}.tags{margin-top:5px}.tag{display:inline-block;background:#edf4ff;color:#24558f;border-radius:7px;padding:3px 7px;margin:2px}
+.course .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.course button{white-space:nowrap}
+.week{overflow:auto}.weekgrid{display:grid;grid-template-columns:62px repeat(6,minmax(120px,1fr));min-width:790px;border:1px solid #e1e7ef;border-radius:12px;overflow:hidden}
+.cell{min-height:58px;border-left:1px solid #e5eaf0;border-bottom:1px solid #e5eaf0;padding:5px;font-size:11px}.head{min-height:42px;background:#edf4ff;font-weight:900;text-align:center}.time{background:#f8fafc;text-align:center;font-weight:800}
+.block{background:#e6f0ff;border-right:4px solid #3577c5;border-radius:8px;padding:6px;margin:2px 0;line-height:1.45}.block.conf{background:#ffecee;border-right-color:#dc3e4b}
+.notice{padding:11px;border-radius:11px;margin:8px 0;background:#fff8e7;color:#785900;font-size:13px}.ok{background:#edfff5;color:#087647}.bad{background:#fff0f1;color:#a61f2a}
+.exam{padding:9px 11px;border:1px solid #e2e7ee;border-radius:10px;margin:7px 0;background:#fafbfd}
+.plan{padding:10px;border-radius:11px;background:#f7faff;border:1px solid #dfe9f7;margin:7px 0}.plan b{color:#1d5b9f}
+#results{max-height:670px;overflow:auto}.muted{color:#8290a3}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{background:#eef4fb;padding:6px 9px;border-radius:9px;font-size:12px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.brand{font-size:20px}}
+
+/* ===== UI refresh ===== */
+:root{--ink:#10233f;--blue:#1769d1;--cyan:#0ea5c9;--purple:#7c3aed;--green:#10b981;--orange:#f59e0b;--pink:#ec4899}
+body{background:radial-gradient(circle at 10% 0%,#dff4ff 0,#f4f7ff 28%,#eef3fb 65%,#e9eef8 100%);color:var(--ink)}
+header{background:linear-gradient(135deg,#102b5c 0%,#1769d1 48%,#0ea5c9 100%);padding:24px 16px;box-shadow:0 8px 30px #102a4a35}
+header:after{content:"";display:block;height:3px;margin-top:14px;background:linear-gradient(90deg,#60a5fa,#a78bfa,#34d399,#fbbf24);border-radius:99px}
+.panel{background:rgba(255,255,255,.94);border:1px solid #dbe8f7;box-shadow:0 10px 35px #163b6718}
+.stat{background:linear-gradient(135deg,#edf6ff,#f7fbff);border:1px solid #d9e9fb}
+.course{background:linear-gradient(145deg,#fff,#f7fbff);border-color:#d9e4f2;box-shadow:0 3px 14px #173b7210}
+.course.sel{background:linear-gradient(145deg,#effff8,#f5fffb);border-color:#39b98a}
+.tag{background:#eaf4ff;color:#185da8;border:1px solid #d7e9ff}
+.gender{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:900;margin:2px}
+.gender.m{background:#e8f1ff;color:#1655a5;border:1px solid #cfe0ff}
+.gender.f{background:#fff0f8;color:#a52a72;border:1px solid #ffd2e9}
+.gender.mix{background:#eefcf5;color:#16734d;border:1px solid #ccefdc}
+.badge-major{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:900}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 10px}
+.section-title span{font-size:12px;color:#61728a;font-weight:700}
+.login-overlay{position:fixed;inset:0;background:linear-gradient(135deg,#071a35ee,#123c75ed 45%,#087f9eee);z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}
+.login-card{width:min(480px,100%);background:#fff;border:1px solid #ffffff66;border-radius:28px;padding:28px;box-shadow:0 25px 70px #00152f66}
+.login-logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#2563eb,#06b6d4);display:grid;place-items:center;color:#fff;font-size:34px;margin:0 auto 14px;box-shadow:0 12px 28px #2563eb55}
+.login-card h1{text-align:center;margin:0;font-size:24px}.login-card p{text-align:center;color:#718096;margin:8px 0 22px;font-size:13px;line-height:1.8}
+.login-card label{display:block;font-weight:900;font-size:13px;margin:12px 0 6px}
+.login-card input,.login-card select{width:100%;min-width:0;padding:13px 14px;border-radius:13px;background:#f8fbff}
+.login-btn{width:100%;margin-top:18px;padding:13px;background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;font-size:14px}
+.login-note{font-size:11px!important;color:#8a97a8!important;margin:12px 0 0!important}
+.profile{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.logout{background:#ffffff1c;color:#fff;border:1px solid #ffffff35}
+.major-picker{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:12px;background:#f4f8fc;border:1px solid #dce8f3;border-radius:14px}
+.major-picker label{font-weight:800;white-space:nowrap}
+.major-picker select{flex:1;min-width:0}
+.hidden{display:none!important}
+@media(max-width:600px){.login-card{padding:22px;border-radius:22px}.panel{padding:13px}.controls input{min-width:100%}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">🎓 دستیار انتخاب واحد</div><div class="sub">دانشگاه صنعتی همدان · ترم اول ۴۰۵-۴۰۶ · انتخاب واحد شخصی‌سازی‌شده</div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<section>
+<div class="panel">
+<h2>🔎 جست‌وجوی دروس</h2>
+<div class="major-picker">
+<label for="major">رشته تحصیلی</label>
+<select id="major" onchange="changeMajor()">
+<option value="">انتخاب رشته</option>
+<option value="121">مهندسی برق</option>
+<option value="131">مهندسی کامپیوتر</option>
+<option value="141">مهندسی مواد</option>
+<option value="151">مهندسی شیمی</option>
+<option value="161">مهندسی پزشکی</option>
+<option value="171">مهندسی معدن</option>
+<option value="191">مهندسی مکانیک</option>
+<option value="201">مهندسی پلیمر</option>
+<option value="211">کاتالیست و نانو</option>
+<option value="212">نانومواد</option>
+<option value="222">مهندسی انرژی</option>
+</select>
+</div>
+<div id="majorHint" class="small" style="margin:8px 0 12px">ابتدا رشته را انتخاب کن؛ سپس دروس عمومی، پایه و تخصصی همان رشته نمایش داده می‌شوند.</div>
+<div class="controls">
+<input id="q" placeholder="نام درس، کد درس یا استاد...">
+<select id="unit"><option value="">همه واحدها</option><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>24</option></select>
+<select id="category"><option value="">همه نوع درس</option><option value="عمومی">عمومی</option><option value="پایه">پایه</option><option value="تخصصی">تخصصی</option></select>
+<button class="soft" onclick="clearSearch()">پاک‌کردن</button>
+</div>
+<div class="stats"><div class="stat">کل گروه‌ها: <b id="total">0</b></div><div class="stat">نتیجه: <b id="shown">0</b></div></div>
+<div id="results"></div>
+</div>
+</section>
+
+<section>
+<div class="panel">
+<h2>📚 سبد درس‌ها</h2>
+<div class="small">برای ساخت خودکار برنامه، از کنار هر درس «افزودن به سبد» را بزن؛ سپس چیدمان خودکار را اجرا کن.</div>
+<div class="stats">
+<div class="stat">درس‌های انتخاب‌شده: <b id="n">0</b></div>
+<div class="stat">واحد: <b id="credits">0</b></div>
+</div>
+<div class="controls">
+<button class="success" onclick="autoPlan()">✨ چیدمان خودکار</button>
+<button class="danger" onclick="clearAll()">حذف همه</button>
+</div>
+<div id="basket" style="margin-top:10px"></div>
+<div id="alerts"></div>
+</div>
+
+<div class="panel">
+<h2>🗓️ برنامه هفتگی</h2>
+<div class="week"><div class="weekgrid" id="week"></div></div>
+</div>
+
+<div class="panel">
+<h2>📝 برنامه امتحان‌ها</h2>
+<div id="exams"><div class="muted">هنوز درسی انتخاب نشده.</div></div>
+</div>
+</section>
+</div>
+</main>
+
+<script>
+const courses = [{"code":"1111001","section":"01","name":"اندیشه اسلامی ۱ (مبدأ و معاد)","units":2,"teacher":"جعفر نقی علی","gender":"زن","classes":[["شنبه","08:00","09:30"]],"exam":["1405/11/01","11:00","13:00"],"sourceName":"اندیشه اسلامی ۱ (مبدأ و معاد)","displayName":"اندیشه اسلامی ۱ (مبدأ و معاد)","id":"1111001-01"},{"code":"1111001","section":"02","name":"اندیشه اسلامی ۱ (مبدأ و معاد)","units":2,"teacher":"جعفر نقی علی","gender":"مرد","classes":[["شنبه","09:30","11:00"]],"exam":["1405/11/01","11:00","13:00"],"sourceName":"اندیشه اسلامی ۱ (مبدأ و معاد)","displayName":"اندیشه اسلامی ۱ (مبدأ و معاد)","id":"1111001-02"},{"code":"1111001","section":"03","name":"اندیشه اسلامی ۱ (مبدأ و معاد)","units":2,"teacher":"جلال سبحانی","gender":"زن","classes":[["دوشنبه","09:30","11:00"]],"exam":["1405/11/01","11:00","13:00"],"sourceName":"اندیشه اسلامی ۱ (مبدأ و معاد)","displayName":"اندیشه اسلامی ۱ (مبدأ و معاد)","id":"1111001-03"},{"code":"1111001","section":"04","name":"اندیشه اسلامی ۱ (مبدأ و معاد)","units":2,"teacher":"محرمعلی احمدی","gender":"زن","classes":[["شنبه","16:00","18:00"]],"exam":["1405/11/01","11:00","13:00"],"sourceName":"اندیشه اسلامی ۱ (مبدأ و معاد)","displayName":"اندیشه اسلامی ۱ (مبدأ و معاد)","id":"1111001-04"},{"code":"1111001","section":"05","name":"اندیشه اسلامی ۱ (مبدأ و معاد)","units":2,"teacher":"محرمعلی احمدی","gender":"مرد","classes":[["شنبه","18:00","20:00"]],"exam":["1405/11/01","11:00","13:00"],"sourceName":"اندیشه اسلامی ۱ (مبدأ و معاد)","displayName":"اندیشه اسلامی ۱ (مبدأ و معاد)","id":"1111001-05"},{"code":"1111001","section":"06","name":"اندیشه اسلامی ۱ (مبدأ و معاد)","units":2,"teacher":"محرمعلی احمدی","gender":"زن","classes":[["یکشنبه","16:00","18:00"]],"exam":["1405/11/01","11:00","13:00"],"sourceName":"اندیشه اسلامی ۱ (مبدأ و معاد)","displayName":"اندیشه اسلامی ۱ (مبدأ و معاد)","id":"1111001-06"},{"code":"1111002","section":"01","name":"اندیشه اسلامی ۲ (نبوت و امامت)","units":2,"teacher":"جعفر نقی علی","gender":"مرد","classes":[["سه شنبه","08:00","09:30"]],"exam":["1405/11/01","08:30","10:30"],"sourceName":"اندیشه اسلامی ۲ (نبوت و امامت)","displayName":"اندیشه اسلامی ۲ (نبوت و امامت)","id":"1111002-01"},{"code":"1111002","section":"02","name":"اندیشه اسلامی ۲ (نبوت و امامت)","units":2,"teacher":"جعفر نقی علی","gender":"زن","classes":[["سه شنبه","09:30","11:00"]],"exam":["1405/11/01","08:30","10:30"],"sourceName":"اندیشه اسلامی ۲ (نبوت و امامت)","displayName":"اندیشه اسلامی ۲ (نبوت و امامت)","id":"1111002-02"},{"code":"1111003","section":"01","name":"انسان در اسلام","units":2,"teacher":"حمیدرضا بوجاری","gender":"زن","classes":[["یکشنبه","08:00","09:30"]],"exam":["1405/11/01","14:00","16:00"],"sourceName":"انسان در اسلام","displayName":"انسان در اسلام","id":"1111003-01"},{"code":"1111003","section":"02","name":"انسان در اسلام","units":2,"teacher":"حمیدرضا بوجاری","gender":"مرد","classes":[["یکشنبه","09:30","11:00"]],"exam":["1405/11/01","14:00","16:00"],"sourceName":"انسان در اسلام","displayName":"انسان در اسلام","id":"1111003-02"},{"code":"1111007","section":"01","name":"انقلاب اسلامی ایران","units":2,"teacher":"میثم محمد نادی","gender":"زن","classes":[["سه شنبه","16:00","18:00"]],"exam":["1405/11/08","14:00","16:00"],"sourceName":"انقلاب اسلامی ایران","displayName":"انقلاب اسلامی ایران","id":"1111007-01"},{"code":"1111007","section":"02","name":"انقلاب اسلامی ایران","units":2,"teacher":"میثم محمد نادی","gender":"مرد","classes":[["سه شنبه","18:00","20:00"]],"exam":["1405/11/08","14:00","16:00"],"sourceName":"انقلاب اسلامی ایران","displayName":"انقلاب اسلامی ایران","id":"1111007-02"},{"code":"1111008","section":"01","name":"تاریخ تحلیلی صدر اسلام","units":2,"teacher":"فرزاد سعادت صفاپور","gender":"زن","classes":[["دوشنبه","14:00","16:00"]],"exam":["1405/11/01","08:30","10:30"],"sourceName":"تاریخ تحلیلی صدر اسلام","displayName":"تاریخ تحلیلی صدر اسلام","id":"1111008-01"},{"code":"1111008","section":"02","name":"تاریخ تحلیلی صدر اسلام","units":2,"teacher":"فرزاد سعادت صفاپور","gender":"مرد","classes":[["دوشنبه","16:00","18:00"]],"exam":["1405/11/01","08:30","10:30"],"sourceName":"تاریخ تحلیلی صدر اسلام","displayName":"تاریخ تحلیلی صدر اسلام","id":"1111008-02"},{"code":"1111009","section":"01","name":"تفسیر موضوعی قرآن","units":2,"teacher":"اساتید گروه آموزشی","gender":"زن","classes":[["یکشنبه","11:00","12:30"]],"exam":["1405/11/08","08:30","10:30"],"sourceName":"تفسیر موضوعی قرآن","displayName":"تفسیر موضوعی قرآن","id":"1111009-01"},{"code":"1111009","section":"02","name":"تفسیر موضوعی قرآن","units":2,"teacher":"اساتید گروه آموزشی","gender":"مرد","classes":[["دوشنبه","08:00","09:30"]],"exam":["1405/11/08","08:30","10:30"],"sourceName":"تفسیر موضوعی قرآن","displayName":"تفسیر موضوعی قرآن","id":"1111009-02"},{"code":"1111009","section":"03","name":"تفسیر موضوعی قرآن","units":2,"teacher":"مهدی احمدی و حدتی","gender":"مرد","classes":[["شنبه","14:00","16:00"]],"exam":["1405/11/08","08:30","10:30"],"sourceName":"تفسیر موضوعی قرآن","displayName":"تفسیر موضوعی قرآن","id":"1111009-03"},{"code":"1111015","section":"01","name":"آیین زندگی (اخلاق کاربردی)","units":2,"teacher":"جلال سبحانی","gender":"مرد","classes":[["یکشنبه","14:00","16:00"]],"exam":["1405/11/08","11:00","13:00"],"sourceName":"آیین زندگی (اخلاق کاربردی)","displayName":"آیین زندگی (اخلاق کاربردی)","id":"1111015-01"},{"code":"1111015","section":"02","name":"آیین زندگی (اخلاق کاربردی)","units":2,"teacher":"ندا ذاکری","gender":"زن","classes":[["شنبه","11:00","12:30"]],"exam":["1405/11/08","11:00","13:00"],"sourceName":"آیین زندگی (اخلاق کاربردی)","displayName":"آیین زندگی (اخلاق کاربردی)","id":"1111015-02"},{"code":"1111015","section":"03","name":"آیین زندگی (اخلاق کاربردی)","units":2,"teacher":"ندا ذاکری","gender":"زن","classes":[["دوشنبه","11:00","12:30"]],"exam":["1405/11/08","11:00","13:00"],"sourceName":"آیین زندگی (اخلاق کاربردی)","displayName":"آیین زندگی (اخلاق کاربردی)","id":"1111015-03"},{"code":"1111015","section":"04","name":"آیین زندگی (اخلاق کاربردی)","units":2,"teacher":"مهدی پور آراسته","gender":"مرد","classes":[["چهارشنبه","08:00","09:30"]],"exam":["1405/11/08","11:00","13:00"],"sourceName":"آیین زندگی (اخلاق کاربردی)","displayName":"آیین زندگی (اخلاق کاربردی)","id":"1111015-04"},{"code":"1111019","section":"01","name":"آشنایی با علوم و معارف دفاع مقدس","units":2,"teacher":"محمود احدیان","gender":"مختلط","classes":[["شنبه","16:00","18:00"]],"exam":["1405/11/01","11:00","13:00"],"sourceName":"آشنایی با علوم و معارف دفاع مقدس","displayName":"آشنایی با علوم و معارف دفاع مقدس","id":"1111019-01"},{"code":"1111019","section":"02","name":"آشنایی با علوم و معارف دفاع مقدس","units":2,"teacher":"محرمعلی احمدی","gender":"مختلط","classes":[["شنبه","14:00","16:00"]],"exam":["1405/11/01","11:00","13:00"],"sourceName":"آشنایی با علوم و معارف دفاع مقدس","displayName":"آشنایی با علوم و معارف دفاع مقدس","id":"1111019-02"},{"code":"1111021","section":"01","name":"دانش خانواده و جمعیت","units":2,"teacher":"مریم آخوندی","gender":"زن","classes":[["چهارشنبه","09:30","11:00"]],"exam":["1405/11/01","14:00","16:00"],"sourceName":"دانش خانواده و جمعیت","displayName":"دانش خانواده و جمعیت","id":"1111021-01"},{"code":"1111021","section":"02","name":"دانش خانواده و جمعیت","units":2,"teacher":"مریم آخوندی","gender":"زن","classes":[["چهارشنبه","11:00","12:30"]],"exam":["1405/11/01","14:00","16:00"],"sourceName":"دانش خانواده و جمعیت","displayName":"دانش خانواده و جمعیت","id":"1111021-02"},{"code":"1111021","section":"03","name":"دانش خانواده و جمعیت","units":2,"teacher":"مهدی پور آراسته","gender":"مرد","classes":[["چهارشنبه","14:00","16:00"]],"exam":["1405/11/01","14:00","16:00"],"sourceName":"دانش خانواده و جمعیت","displayName":"دانش خانواده و جمعیت","id":"1111021-03"},{"code":"1111021","section":"04","name":"دانش خانواده و جمعیت","units":2,"teacher":"مهدی پور آراسته","gender":"مرد","classes":[["چهارشنبه","16:00","18:00"]],"exam":["1405/11/01","14:00","16:00"],"sourceName":"دانش خانواده و جمعیت","displayName":"دانش خانواده و جمعیت","id":"1111021-04"},{"code":"1112001","section":"01","name":"فارسی عمومی","units":3,"teacher":"فاطمه سرور بابایی","gender":"مختلط","classes":[["یکشنبه","08:00","09:30"],["دوشنبه","08:00","09:30"]],"exam":["1405/10/29","11:00","13:00"],"sourceName":"فارسی عمومی","displayName":"فارسی عمومی","id":"1112001-01"},{"code":"1112001","section":"02","name":"فارسی عمومی","units":3,"teacher":"فاطمه سرور بابایی","gender":"مختلط","classes":[["چهارشنبه","08:00","09:30"],["دوشنبه","09:30","11:00"]],"exam":["1405/10/29","11:00","13:00"],"sourceName":"فارسی عمومی","displayName":"فارسی عمومی","id":"1112001-02"},{"code":"1112001","section":"03","name":"فارسی عمومی","units":3,"teacher":"فاطمه سرور بابایی","gender":"مختلط","classes":[["یکشنبه","08:00","09:30"],["دوشنبه","11:00","12:30"]],"exam":["1405/10/29","11:00","13:00"],"sourceName":"فارسی عمومی","displayName":"فارسی عمومی","id":"1112001-03"},{"code":"1112001","section":"04","name":"فارسی عمومی","units":3,"teacher":"مریم پور اسمعلی","gender":"مختلط","classes":[["دوشنبه","08:00","09:30"],["شنبه","08:00","09:30"]],"exam":["1405/10/29","11:00","13:00"],"sourceName":"فارسی عمومی","displayName":"فارسی عمومی","id":"1112001-04"},{"code":"1112001","section":"05","name":"فارسی عمومی","units":3,"teacher":"مریم پور اسمعلی","gender":"مختلط","classes":[["دوشنبه","08:00","09:30"],["شنبه","09:30","11:00"]],"exam":["1405/10/29","11:00","13:00"],"sourceName":"فارسی عمومی","displayName":"فارسی عمومی","id":"1112001-05"},{"code":"1112001","section":"06","name":"فارسی عمومی","units":3,"teacher":"جمیل عبادی","gender":"مختلط","classes":[["سه شنبه","09:30","11:00"],["دوشنبه","09:30","11:00"]],"exam":["1405/10/29","11:00","13:00"],"sourceName":"فارسی عمومی","displayName":"فارسی عمومی","id":"1112001-06"},{"code":"1112001","section":"07","name":"فارسی عمومی","units":3,"teacher":"جمیل عبادی","gender":"مختلط","classes":[["سه شنبه","09:30","11:00"],["دوشنبه","11:00","12:30"]],"exam":["1405/10/29","11:00","13:00"],"sourceName":"فارسی عمومی","displayName":"فارسی عمومی","id":"1112001-07"},{"code":"1112001","section":"08","name":"فارسی عمومی","units":3,"teacher":"جمیل عبادی","gender":"مختلط","classes":[["سه شنبه","14:00","16:00"],["دوشنبه","14:00","16:00"]],"exam":["1405/10/29","11:00","13:00"],"sourceName":"فارسی عمومی","displayName":"فارسی عمومی","id":"1112001-08"},{"code":"1112001","section":"09","name":"فارسی عمومی","units":3,"teacher":"جمیل عبادی","gender":"مختلط","classes":[["سه شنبه","14:00","16:00"],["دوشنبه","16:00","18:00"]],"exam":["1405/10/29","11:00","13:00"],"sourceName":"فارسی عمومی","displayName":"فارسی عمومی","id":"1112001-09"},{"code":"1112001","section":"10","name":"فارسی عمومی","units":3,"teacher":"اساتید گروه آموزشی","gender":"مختلط","classes":[["یکشنبه","09:30","11:00"],["شنبه","08:00","09:30"]],"exam":["1405/10/29","11:00","13:00"],"sourceName":"فارسی عمومی","displayName":"فارسی عمومی","id":"1112001-10"},{"code":"1112001","section":"11","name":"فارسی عمومی","units":3,"teacher":"اساتید گروه آموزشی","gender":"مختلط","classes":[["یکشنبه","08:00","09:30"],[
